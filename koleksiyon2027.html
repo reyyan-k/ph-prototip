@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 koleksiyonları | Prestige Halı</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EDEDED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="gri y2027">
+<header class="ust"></header>
+<main>
+<h1 class="gizli">2027 koleksiyonları</h1>
+<section class="liste"></section>
+</main>
+<footer class="alt"></footer>
+<script src="ortak.js"></script>
+<script>
+const liste=document.querySelector('.liste'),n=KOLEKSIYONLAR_2027.length;
+liste.style.setProperty('--n',n);
+liste.style.setProperty('--n2',n*2);
+liste.innerHTML=KOLEKSIYONLAR_2027.map((k,j)=>{const i=j+1,u=`koleksiyon.html?y=2027&k=${i}`;return `
+<div class="ad" style="--i:${i}"><a href="#k${i}"><span class="no">(${i})</span><span>${k.ad}</span></a></div>
+<article class="kart" style="--i:${i}">
+  <a class="gor" id="k${i}" href="${u}" tabindex="-1" aria-hidden="true">${gorsel(k,1,'(max-width:820px) 85vw, 42vw',i===1)}</a>
+  <h2 class="mad">${k.ad}</h2>
+  <a class="incele" href="${u}" aria-label="${k.ad}, koleksiyonu incele"><span>KOLEKSİYONU İNCELE</span></a>
+</article>`}).join('');
+const ad=[...document.querySelectorAll('.ad')],kart=[...document.querySelectorAll('.gor')],inc=[...document.querySelectorAll('.incele')],cubuk=document.querySelector('.ust');
+let bekle=0;
+function isaret(){bekle=0;const y=innerHeight*.55;let s=0;kart.forEach((k,i)=>{if(k.getBoundingClientRect().top<y)s=i});ad.forEach((a,i)=>a.classList.toggle('simdi',i===s));
+  const c=cubuk.offsetHeight;inc.forEach(a=>a.classList.toggle('altta',a.getBoundingClientRect().top<c-6))} // logonun altına girince silinir
+addEventListener('scroll',()=>{bekle||=requestAnimationFrame(isaret)},{passive:true});
+addEventListener('resize',isaret);isaret();
+</script>
+</body>
+</html>

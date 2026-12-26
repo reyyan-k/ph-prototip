@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koleksiyonlar | Prestige Halı</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EDEDED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="gri">
+<header class="ust"></header>
+<main>
+<h1 class="gizli">Koleksiyonlar</h1>
+<section class="dizin"></section>
+</main>
+<footer class="alt"></footer>
+<script src="ortak.js"></script>
+<script>
+document.querySelector('.dizin').innerHTML=KOLEKSIYONLAR.map((k,j)=>`
+<article class="satir">
+  <div class="bilgi"><h2>${k.ad}</h2><p>${k.tanim}</p></div>
+  <a class="gorbag" href="koleksiyon.html?k=${j+1}" aria-label="${k.ad} koleksiyonunu gör">Gör &gt;</a>
+  <div class="ornek">${[1,2,3].map(i=>gorsel(k,i,'(max-width:700px) 30vw, 200px',!j)).join('')}</div>
+</article>`).join('');
+</script>
+</body>
+</html>

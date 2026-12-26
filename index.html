@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PH-Prototip</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EDEDED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="">
+<header class="ust"></header>
+<main>
+<section class="acilis">
+  <video muted loop playsinline preload="auto" poster="assets/video/acilis.webp" aria-hidden="true"></video>
+  <div class="orta">
+    <h1>Bakmak başka. Görmek başka.</h1>
+    <a class="dugme" href="koleksiyon2027.html">2027 KOLEKSİYONLARINI GÖR<span aria-hidden="true">&gt;</span></a>
+  </div>
+  <button class="durdur" aria-label="Videoyu durdur"></button>
+</section>
+</main>
+<footer class="alt"></footer>
+<script src="ortak.js"></script>
+<script>
+const v=document.querySelector('.acilis video'),d=document.querySelector('.durdur');
+const dikey=matchMedia('(max-aspect-ratio:3/4)');
+function kaynak(){v.poster='assets/video/acilis'+(dikey.matches?'-mobil':'')+'.webp';v.src='assets/video/acilis'+(dikey.matches?'-mobil':'')+'.mp4';if(!elle)oynat()}
+function oynat(){v.play().catch(()=>{})}
+let elle=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+function durum(){d.classList.toggle('durdu',v.paused);d.setAttribute('aria-label',v.paused?'Videoyu oynat':'Videoyu durdur')}
+v.muted=true;v.onplay=v.onpause=durum;
+d.onclick=()=>{elle=!v.paused;v.paused?oynat():v.pause()};
+dikey.addEventListener('change',kaynak);kaynak();durum();
+new IntersectionObserver(([e])=>{if(elle)return;e.isIntersecting?oynat():v.pause()}).observe(v);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İletişim | Prestige Halı</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EDEDED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="gri">
+<header class="ust"></header>
+<main>
+<div class="sayfa">
+<h1>İletişim</h1>
+<div class="iletisim">
+<dl>
+<div><dt>Adres</dt><dd><a href="https://maps.app.goo.gl/RGDQ5zXsBCwcXEW96" target="_blank" rel="noopener">Başpınar (Organize) OSB 4. Organize Sanayi Bölgesi 83403 Nolu Cadde No:4, Şehitkamil / Gaziantep</a></dd></div>
+<div><dt>Telefon</dt><dd><a href="tel:+903423570404">0 (342) 357 0404</a></dd></div>
+<div><dt>Faks</dt><dd>0 (342) 357 0403</dd></div>
+<div><dt>E-posta</dt><dd><a href="mailto:info@prestigehali.com.tr">info@prestigehali.com.tr</a></dd></div>
+<div><dt>WhatsApp</dt><dd><a href="https://wa.me/905310818956" target="_blank" rel="noopener">0531 081 89 56</a></dd></div>
+</dl>
+<form>
+<h2>Size nasıl yardımcı olabiliriz?</h2>
+<label>Adınız Soyadınız<input name="ad" autocomplete="name" required></label>
+<label>E-posta adresiniz<input name="eposta" type="email" autocomplete="email" autocapitalize="none" required></label>
+<label>Mesajınız<textarea name="mesaj" rows="5" required></textarea></label>
+<button type="submit">E-POSTA İLE GÖNDER &gt;</button>
+<p>Gönder dediğinizde e-posta uygulamanız hazır mesajla açılır.</p>
+</form>
+</div>
+<iframe class="harita" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12515.581482790907!2d37.373383085907534!3d37.16104027030905!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1531fd5a5da8cb27%3A0xc8df1058a58450b2!2sBa%C5%9Faran%20Hal%C4%B1%20Fabrikasi!5e1!3m2!1str!2str!4v1758878137491!5m2!1str!2str" title="Fabrikanın haritadaki yeri" loading="lazy" allowfullscreen></iframe>
+</div>
+</main>
+<footer class="alt"></footer>
+<script src="ortak.js"></script>
+<script>
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements;
+  location.href='mailto:info@prestigehali.com.tr?subject='+encodeURIComponent('Web sitesinden mesaj: '+f.ad.value)+'&body='+encodeURIComponent(f.mesaj.value+'\n\n'+f.ad.value+'\n'+f.eposta.value)});
+</script>
+</body>
+</html>
